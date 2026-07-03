@@ -1,0 +1,222 @@
+/*
+ * Tekmorise Design Tokens
+ * Source of truth: .ai/DESIGN_SYSTEM.md
+ * These CSS custom properties are consumed by Tailwind and component styles.
+ * Do NOT use arbitrary hex values in components — reference tokens only.
+ */
+
+:root {
+  /* ── Brand Colors ─────────────────────────────────────────────────────── */
+  --brand-300: #a89ff8;
+  --brand-400: #7b6ff8;
+  --brand-500: #5b4fe8;
+  --brand-600: #4b3fd8;
+
+  --gradient-brand: linear-gradient(135deg, #5b4fe8 0%, #8b3fd8 100%);
+  --gradient-brand-hover: linear-gradient(135deg, #7b6ff8 0%, #a850e8 100%);
+
+  /* ── Accent (Electric Teal) ───────────────────────────────────────────── */
+  --accent-400: #33ddd3;
+  --accent-500: #00d4c8;
+  --accent-600: #00afa5;
+
+  /* ── Highlight (Amber) ────────────────────────────────────────────────── */
+  --highlight-400: #fbbf24;
+  --highlight-500: #f59e0b;
+  --highlight-600: #d97706;
+
+  /* ── Neutral Scale ────────────────────────────────────────────────────── */
+  --neutral-0: #ffffff;
+  --neutral-50: #fafaff;
+  --neutral-100: #f4f4fc;
+  --neutral-150: #eeeef8;
+  --neutral-200: #c4c4d8;
+  --neutral-300: #9b9bc0;
+  --neutral-400: #6b6b9a;
+  --neutral-500: #3d3d60;
+  --neutral-600: #2a2a47;
+  --neutral-700: #1e1e35;
+  --neutral-800: #16162a;
+  --neutral-850: #11111f;
+  --neutral-900: #0d0d1a;
+  --neutral-950: #06060f;
+
+  /* ── Semantic Colors ──────────────────────────────────────────────────── */
+  --success-100: #d1fae5;
+  --success-500: #10b981;
+  --success-700: #047857;
+
+  --warning-100: #fef3c7;
+  --warning-500: #f59e0b;
+  --warning-700: #b45309;
+
+  --error-100: #fee2e2;
+  --error-500: #ef4444;
+  --error-700: #b91c1c;
+
+  --info-100: #dbeafe;
+  --info-500: #3b82f6;
+  --info-700: #1d4ed8;
+
+  /* ── Surface / Glass ──────────────────────────────────────────────────── */
+  --surface-glass-dark: rgba(255, 255, 255, 0.04);
+  --surface-glass-light: rgba(91, 79, 232, 0.06);
+  --surface-overlay: rgba(6, 6, 15, 0.72);
+
+  /* ── Channel Identity Colors ──────────────────────────────────────────── */
+  --channel-sms: #5b4fe8;
+  --channel-whatsapp: #25d366;
+  --channel-voice: #f59e0b;
+  --channel-email: #3b82f6;
+  --channel-push: #ef4444;
+  --channel-chat: #00d4c8;
+  --channel-rcs: #8b5cf6;
+
+  /* ── Glow Effects ─────────────────────────────────────────────────────── */
+  --glow-brand: 0 0 60px rgba(91, 79, 232, 0.35);
+  --glow-accent: 0 0 40px rgba(0, 212, 200, 0.25);
+  --glow-success: 0 0 30px rgba(16, 185, 129, 0.2);
+
+  /* ── Typography ───────────────────────────────────────────────────────── */
+  --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* Fluid hero type */
+  --hero-headline: clamp(2.5rem, 6vw, 4.5rem);
+  --hero-subheadline: clamp(1.125rem, 2vw, 1.375rem);
+  --section-headline: clamp(1.875rem, 4vw, 3rem);
+
+  /* ── Spacing (8pt grid) ───────────────────────────────────────────────── */
+  --space-0: 0px;
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-28: 112px;
+  --space-32: 128px;
+  --space-40: 160px;
+  --space-48: 192px;
+  --space-64: 256px;
+
+  /* ── Border Radius ────────────────────────────────────────────────────── */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+  --radius-4xl: 32px;
+  --radius-full: 9999px;
+
+  /* shadcn --radius maps to --radius-md */
+  --radius: 0.5rem;
+
+  /* ── Shadows ──────────────────────────────────────────────────────────── */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.04);
+  --shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.25);
+  --shadow-glow-brand: 0 0 0 1px rgba(91, 79, 232, 0.3), 0 8px 32px rgba(91, 79, 232, 0.25);
+  --shadow-glow-brand-lg: 0 0 0 1px rgba(91, 79, 232, 0.4), 0 16px 64px rgba(91, 79, 232, 0.35);
+  --shadow-glow-accent: 0 0 0 1px rgba(0, 212, 200, 0.25), 0 8px 32px rgba(0, 212, 200, 0.2);
+  --shadow-card-hover: 0 20px 40px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(91, 79, 232, 0.1);
+  --shadow-focus: 0 0 0 3px rgba(91, 79, 232, 0.4);
+  --shadow-focus-error: 0 0 0 3px rgba(239, 68, 68, 0.4);
+
+  /* ── Z-index Scale ────────────────────────────────────────────────────── */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+
+  /* ── Motion: Duration Scale ───────────────────────────────────────────── */
+  --duration-75: 75ms;
+  --duration-150: 150ms;
+  --duration-200: 200ms;
+  --duration-250: 250ms;
+  --duration-300: 300ms;
+  --duration-400: 400ms;
+  --duration-500: 500ms;
+  --duration-600: 600ms;
+  --duration-800: 800ms;
+  --duration-1000: 1000ms;
+  --duration-1500: 1500ms;
+
+  /* ── Motion: Easing Scale ─────────────────────────────────────────────── */
+  --ease-out-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in-expo: cubic-bezier(0.95, 0.05, 0.795, 0.035);
+  --ease-in-out-smooth: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-sharp: cubic-bezier(0.12, 0, 0.39, 0);
+
+  /* ── Layout ───────────────────────────────────────────────────────────── */
+  --container-max: 1280px;
+  --container-wide: 1440px;
+  --container-narrow: 768px;
+  --header-height: 72px;
+}
+
+/* ── shadcn Semantic Tokens: Light Mode ─────────────────────────────────── */
+:root {
+  --background: 0 0% 100%;
+  --foreground: 215 28% 17%;
+  --card: 0 0% 100%;
+  --card-foreground: 215 28% 17%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 215 28% 17%;
+  --primary: 221 83% 53%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 215 28% 17%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+  --accent: 210 40% 96%;
+  --accent-foreground: 215 28% 17%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 221 83% 53%;
+}
+
+/* ── shadcn Semantic Tokens: Dark Mode ──────────────────────────────────── */
+.dark {
+  --background: 240 54% 8%;
+  --foreground: 240 33% 98%;
+  --card: 240 54% 10%;
+  --card-foreground: 240 33% 98%;
+  --popover: 240 54% 10%;
+  --popover-foreground: 240 33% 98%;
+  --primary: 244 76% 61%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 240 20% 16%;
+  --secondary-foreground: 240 33% 92%;
+  --muted: 240 20% 20%;
+  --muted-foreground: 240 20% 65%;
+  --accent: 176 100% 42%;
+  --accent-foreground: 240 54% 8%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 240 20% 25%;
+  --input: 240 20% 25%;
+  --ring: 244 76% 61%;
+}

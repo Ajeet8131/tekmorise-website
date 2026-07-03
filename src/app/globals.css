@@ -1,0 +1,244 @@
+@import '../styles/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Layer ──────────────────────────────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  /* ── Focus ──────────────────────────────────────────────────────────── */
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+    border-radius: var(--radius-sm);
+  }
+
+  /* ── Headings ───────────────────────────────────────────────────────── */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 800; }
+  h2 { font-size: clamp(1.875rem, 4vw, 3rem); }
+  h3 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+  h4 { font-size: 1.25rem; font-weight: 600; }
+  h5 { font-size: 1.125rem; font-weight: 600; }
+  h6 { font-size: 1rem; font-weight: 600; }
+
+  /* ── Links ──────────────────────────────────────────────────────────── */
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* ── Images ─────────────────────────────────────────────────────────── */
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* ── Selection ──────────────────────────────────────────────────────── */
+  ::selection {
+    background-color: rgba(37, 99, 235, 0.15);
+    color: #0f172a;
+  }
+
+  /* ── Scrollbar ──────────────────────────────────────────────────────── */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: var(--radius-full);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2563eb;
+  }
+}
+
+/* ─── Component Layer ────────────────────────────────────────────────────── */
+@layer components {
+  /* ── Container ──────────────────────────────────────────────────────── */
+  .section {
+    @apply w-full py-20 md:py-24;
+  }
+
+  .section-sm {
+    @apply w-full py-16 md:py-20;
+  }
+
+  /* ── Gradient Text ──────────────────────────────────────────────────── */
+  .text-gradient {
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-accent {
+    background: linear-gradient(135deg, var(--accent-500), var(--brand-400));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Gradient Backgrounds ───────────────────────────────────────────── */
+  .bg-gradient-brand {
+    background: var(--gradient-brand);
+  }
+
+  .bg-dark {
+    background-color: var(--neutral-900);
+    color: var(--neutral-50);
+  }
+
+  .bg-darker {
+    background-color: var(--neutral-950);
+    color: var(--neutral-50);
+  }
+
+  /* ── Glass Surface ──────────────────────────────────────────────────── */
+  .glass {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  /* ── Skeleton Loader ────────────────────────────────────────────────── */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      #f1f5f9 25%,
+      #e2e8f0 50%,
+      #f1f5f9 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
+    border-radius: var(--radius-md);
+  }
+
+  /* ── Brand Border ───────────────────────────────────────────────────── */
+  .border-brand {
+    border-color: var(--brand-500);
+  }
+
+  /* ── Glow Utilities ─────────────────────────────────────────────────── */
+  .shadow-glow-brand {
+    box-shadow: var(--shadow-glow-brand);
+  }
+
+  .shadow-glow-brand-lg {
+    box-shadow: var(--shadow-glow-brand-lg);
+  }
+}
+
+/* ─── Utilities Layer ────────────────────────────────────────────────────── */
+@layer utilities {
+  /* ── Reduced Motion ─────────────────────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* ── Fluid Typography ───────────────────────────────────────────────── */
+  .text-hero {
+    font-size: var(--hero-headline);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .text-section {
+    font-size: var(--section-headline);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  /* ── Hide scrollbar (keep scrollable) ──────────────────────────────── */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* ── Scroll margin for sticky header ───────────────────────────────── */
+  .scroll-mt-header {
+    scroll-margin-top: var(--header-height);
+  }
+}
+
+/* ─── Mega Menu — Custom Scrollbar ──────────────────────────────────────── */
+.mega-menu-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.mega-menu-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.mega-menu-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.mega-menu-scroll::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
+.mega-menu-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+/* ─── Hero Section — Float Animations ───────────────────────────────────────── */
+@keyframes hero-float-a {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes hero-float-b {
+  0%, 100% { transform: translateY(-5px); }
+  50% { transform: translateY(5px); }
+}
+.animate-float-a { animation: hero-float-a 5s ease-in-out infinite; }
+.animate-float-b { animation: hero-float-b 6s ease-in-out 0.8s infinite; }
+.animate-float-c { animation: hero-float-a 7s ease-in-out 1.5s infinite; }
+.animate-float-d { animation: hero-float-b 5.5s ease-in-out 2.3s infinite; }
+.animate-float-e { animation: hero-float-a 6.5s ease-in-out 0.5s infinite; }
